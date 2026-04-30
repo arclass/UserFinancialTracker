@@ -1,0 +1,19 @@
+allprojects {
+    group = "com.arielclass"
+    version = "1.0-SNAPSHOT"
+    repositories { mavenCentral() }
+}
+
+ext {
+    springdocVersion = "2.6.0"
+}
+
+subprojects {
+    apply plugin: "java"
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    }
+
+    tasks.withType(Test).configureEach { useJUnitPlatform() }
+}

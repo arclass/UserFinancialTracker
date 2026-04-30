@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: accounts
+          uri: http://localhost:8081
+          predicates:
+            - Path=/accounts/**
+          filters:
+            - StripPrefix=1
+        - id: accounts-v1
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/v1/accounts/**
+          filters:
+            - StripPrefix=3
+        - id: transactions
+          uri: http://localhost:8082
+          predicates:
+            - Path=/transactions/**
+          filters:
+            - StripPrefix=1
+        - id: transactions-v1
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/v1/transactions/**
+          filters:
+            - StripPrefix=3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
